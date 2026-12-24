@@ -15,7 +15,6 @@
   #rocket{position:fixed;left:0;top:0;z-index:60;pointer-events:none;font-size:24px;transform:translate(-50%,-50%) rotate(45deg);filter:drop-shadow(0 0 8px rgba(124,92,255,.9));display:none}
   @media (pointer:fine){#rocket{display:block}}
   .app{display:flex;height:100dvh;position:relative;z-index:1}
-  /* Sidebar */
   aside{width:280px;flex:0 0 280px;background:rgba(14,16,23,.92);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:14px;transition:margin .25s}
   .logo{display:flex;align-items:center;gap:10px;padding:2px 6px}
   .logo .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:20px}
@@ -34,7 +33,6 @@
   .history button:hover{background:var(--panel2);color:var(--text)}
   .sidefoot{color:var(--muted);font-size:12px;line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
   .sidefoot button{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 9px;margin-top:7px}
-  /* Main */
   main{flex:1;display:flex;flex-direction:column;min-width:0}
   header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:rgba(10,11,17,.7);backdrop-filter:blur(8px)}
   #menuBtn{display:none;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 11px;font-size:16px}
@@ -60,7 +58,6 @@
   .typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:4px;animation:blink 1s infinite}
   .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
   @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
-  /* Composer */
   .composer{padding:14px 20px 18px}
   .box{max-width:820px;margin:0 auto;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
   .box:focus-within{border-color:var(--accent)}
@@ -72,7 +69,6 @@
   #send{margin-left:auto;background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;width:42px;height:42px;border-radius:12px;font-size:18px}
   #send:hover{filter:brightness(1.15)}
   .hint{max-width:820px;margin:9px auto 0;text-align:center;color:var(--muted);font-size:12px}
-  /* Name popup */
   .overlay{position:fixed;inset:0;background:rgba(3,4,8,.78);backdrop-filter:blur(6px);z-index:50;display:grid;place-items:center;padding:20px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;max-width:420px;width:100%;padding:34px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:rise .4s ease both}
   .card .big{font-size:46px;margin-bottom:8px}
@@ -94,7 +90,6 @@
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="rocket" aria-hidden="true">🚀</div>
-
 <div class="app">
   <aside id="sidebar">
     <div class="logo"><div class="mark">🖤</div><div><h1>MR BLACK</h1><small>Study Portal</small></div></div>
@@ -115,16 +110,13 @@
       <div style="margin-top:9px">Static preview UI — replies are friendly samples until the portal backend goes live.</div>
     </div>
   </aside>
-
   <main>
     <header>
       <button id="menuBtn" aria-label="Open sidebar">☰</button>
       <div><h2 id="headTitle">MR BLACK</h2><p id="headSub">Your study friend — ask, create, learn.</p></div>
       <div class="pill"><b>●</b> <span id="pillMode">Q&amp;A mode</span></div>
     </header>
-
     <section id="chat"><div class="wrap" id="wrap"></div></section>
-
     <div class="composer">
       <div class="box">
         <textarea id="input" rows="2" placeholder="Ask MR BLACK anything…"></textarea>
@@ -139,7 +131,6 @@
     </div>
   </main>
 </div>
-
 <div class="overlay" id="namePopup" role="dialog" aria-modal="true" aria-labelledby="npTitle">
   <div class="card">
     <div class="big">🖤🚀</div>
@@ -150,7 +141,6 @@
     <br><button class="skip" id="nameSkip">Skip — just call me friend</button>
   </div>
 </div>
-
 <script>
 (function(){
   "use strict";
@@ -167,11 +157,9 @@
   var wrap = document.getElementById("wrap");
   var chat = document.getElementById("chat");
   var input = document.getElementById("input");
-
   function esc(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function friend(){ return name ? name : "friend"; }
   function scrollDown(){ chat.scrollTop = chat.scrollHeight; }
-
   function addMsg(who, html, isUser){
     var d = document.createElement("div");
     d.className = "msg" + (isUser ? " user" : "");
@@ -185,7 +173,6 @@
       return '<button class="chip" data-q="' + esc(c) + '">' + esc(c) + '</button>';
     }).join("") + '</div>';
   }
-
   function welcome(){
     wrap.innerHTML = "";
     addMsg("MR BLACK",
@@ -196,7 +183,6 @@
       "Pick a mode on the left — <b>Q&amp;A</b>, <b>Create Image</b>, <b>Video</b>, <b>PDF</b> or <b>Audio</b> — " +
       "then type below and hit send. No question is too small, " + esc(friend()) + ". ❄️");
   }
-
   function setMode(m){
     mode = m;
     var btns = document.querySelectorAll(".mode");
@@ -210,7 +196,6 @@
   document.getElementById("modes").addEventListener("click", function(e){
     var b = e.target.closest(".mode"); if (b) setMode(b.dataset.mode);
   });
-
   function drawArt(prompt){
     var holder = document.createElement("div"); holder.className = "art";
     var cv = document.createElement("canvas"); cv.width = 760; cv.height = 420;
@@ -232,7 +217,6 @@
     holder.appendChild(cv);
     return holder;
   }
-
   function reply(text){
     var t = addMsg("MR BLACK", '<span class="typing"><i></i><i></i><i></i></span>');
     setTimeout(function(){
@@ -261,7 +245,7 @@
       } else if (/photo/i.test(text)){
         msg = "🌱 Photosynthesis, simply: plants take sunlight ☀️, water 💧 and air, and turn them into " +
               "food (sugar) for themselves — releasing the oxygen we breathe. Nature's kitchen!";
-      } else if (/^(hi|hello|hey)/i.test(text)){
+      } else if (/^(hi|hello|hey)\b/i.test(text)){
         msg = "Hey " + esc(friend()) + "! 👋 Great to see you. What shall we learn or create today?";
       } else {
         msg = "Great question, " + esc(friend()) + " 💡 — <b>" + esc(text) + "</b><br>" +
@@ -273,7 +257,6 @@
       scrollDown();
     }, 750);
   }
-
   function addHistory(text){
     var h = document.getElementById("history");
     var b = document.createElement("button");
@@ -283,12 +266,10 @@
     h.insertBefore(b, h.firstChild);
     while (h.children.length > 12) h.removeChild(h.lastChild);
   }
-
   function send(){
     var text = input.value.trim();
     if (!text) return;
-    addMsg(friend(), esc(text).replace(/
-/g, "<br>"), true);
+    addMsg(friend(), esc(text).replace(/\n/g, "<br>"), true);
     addHistory(text);
     input.value = ""; input.style.height = "auto";
     reply(text);
@@ -305,7 +286,6 @@
     var c = e.target.closest(".chip");
     if (c){ input.value = c.dataset.q; send(); }
   });
-
   var file = document.getElementById("file");
   document.getElementById("attach").addEventListener("click", function(){
     file.accept = MODES[mode].accept; file.click();
@@ -318,15 +298,12 @@
       MODES[mode].label + " mode. Tell me what you'd like me to do with it.");
     file.value = "";
   });
-
   document.getElementById("newChat").addEventListener("click", function(){
     welcome(); document.getElementById("sidebar").classList.remove("open"); input.focus();
   });
   document.getElementById("menuBtn").addEventListener("click", function(){
     document.getElementById("sidebar").classList.toggle("open");
   });
-
-  /* Name popup */
   var popup = document.getElementById("namePopup");
   var nameInput = document.getElementById("nameInput");
   function applyName(){
@@ -351,8 +328,6 @@
   });
   if (name){ popup.classList.add("hidden"); applyName(); welcome(); }
   else { setTimeout(function(){ nameInput.focus(); }, 150); }
-
-  /* Rocket cursor */
   var rocket = document.getElementById("rocket"), rx = -100, ry = -100, tx = -100, ty = -100, angle = 45;
   document.addEventListener("mousemove", function(e){
     var dx = e.clientX - tx, dy = e.clientY - ty;
@@ -364,8 +339,6 @@
     rocket.style.transform = "translate(" + (rx - 12) + "px," + (ry - 12) + "px) rotate(" + angle + "deg)";
     requestAnimationFrame(fly);
   })();
-
-  /* Snow */
   var cv = document.getElementById("snow"), ctx = cv.getContext("2d"), flakes = [];
   function sizeSnow(){
     cv.width = innerWidth; cv.height = innerHeight;
